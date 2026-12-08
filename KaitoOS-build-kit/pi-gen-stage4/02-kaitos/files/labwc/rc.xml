@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<labwc_config><keyboard>
+<keybind key="W-d"><action name="Execute" command="wofi --show drun"/></keybind>
+<keybind key="W-Return"><action name="Execute" command="foot"/></keybind>
+<keybind key="W-e"><action name="Execute" command="pcmanfm"/></keybind>
+</keyboard><theme><name>Adwaita-dark</name></theme></labwc_config>

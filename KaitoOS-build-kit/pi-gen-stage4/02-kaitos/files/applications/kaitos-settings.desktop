@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=KaitoOS Settings
+Comment=KaitoOS system settings and developer information
+Exec=python3 /usr/share/kaitos/kaitos-settings.py
+Icon=preferences-system
+Categories=Settings;System;
+Terminal=false
