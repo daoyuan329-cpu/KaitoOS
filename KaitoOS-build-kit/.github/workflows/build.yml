@@ -1,0 +1,51 @@
+
+name: Build KaitoOS
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+
+    steps:
+      - name: Get KaitoOS files
+        uses: actions/checkout@v4
+
+      - name: Prepare Raspberry Pi OS builder
+        run: |
+          set -euxo pipefail
+          git clone --depth 1 --branch arm64 https://github.com/RPi-Distro/pi-gen.git
+          cp -a KaitoOS-build-kit/pi-gen-stage4/02-kaitos pi-gen/stage4/99-kaitos
+          chmod +x pi-gen/stage4/99-kaitos/00-run.sh
+
+          cat > pi-gen/config <<'EOF'
+          IMG_NAME="KaitoOS"
+          PI_GEN_RELEASE="KaitoOS"
+          WPA_COUNTRY="JP"
+          LOCALE_DEFAULT="ja_JP.UTF-8"
+          KEYBOARD_KEYMAP="jp"
+          KEYBOARD_LAYOUT="Japanese"
+          TIMEZONE_DEFAULT="Asia/Tokyo"
+          ENABLE_SSH=0
+          ENABLE_CLOUD_INIT=0
+          DEPLOY_COMPRESSION="xz"
+          COMPRESSION_LEVEL=3
+          EOF
+
+      - name: Build KaitoOS image
+        run: |
+          cd pi-gen
+          sudo ./build-docker.sh
+
+      - name: Upload KaitoOS image
+        uses: actions/upload-artifact@v4
+        with:
+          name: KaitoOS-image
+          path: pi-gen/deploy/*.img.xz
+          if-no-files-found: error
+          compression-level: 0
